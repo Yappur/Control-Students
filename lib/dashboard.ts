@@ -21,13 +21,11 @@ export async function getCounts(): Promise<DashboardCounts> {
     supabase
       .from("student_tasks")
       .select("id", { count: "exact", head: true })
-      .or("feedback_done.eq.false,issue_done.eq.false,coins_done.eq.false"),
+      .eq("completed", false),
     supabase
       .from("student_tasks")
       .select("id", { count: "exact", head: true })
-      .eq("feedback_done", true)
-      .eq("issue_done", true)
-      .eq("coins_done", true),
+      .eq("completed", true),
   ]);
 
   const error = studentsError ?? tasksError ?? pendingError ?? completedError;

@@ -12,12 +12,12 @@ const cards = [
     accent: "border-foreground/20",
   },
   {
-    label: "Correcciones pendientes",
+    label: "Tareas pendientes",
     key: "pendingCorrections",
     accent: "border-accent",
   },
   {
-    label: "Correcciones completas",
+    label: "Tareas corregidas",
     key: "completedCorrections",
     accent: "border-success",
   },

@@ -1,10 +1,21 @@
-export default function StudentsPage() {
+import { StudentForm } from "@/components/students/StudentForm";
+import { StudentTable } from "@/components/students/StudentTable";
+import { getStudents } from "@/lib/students";
+
+export default async function StudentsPage() {
+  const students = await getStudents();
+
   return (
-    <section className="space-y-3">
-      <h1 className="text-2xl font-semibold">Alumnos</h1>
-      <p className="text-sm text-foreground/70">
-        La gestión de alumnos se implementará en el próximo incremento.
-      </p>
+    <section className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-semibold">Alumnos</h1>
+        <p className="mt-2 text-sm text-foreground/70">
+          Alta y consulta rapida de alumnos cargados en el sistema.
+        </p>
+      </div>
+
+      <StudentForm />
+      <StudentTable students={students} />
     </section>
   );
 }

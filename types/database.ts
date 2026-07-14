@@ -35,7 +35,6 @@ export type Database = {
           id: string;
           nombre: string;
           apellido: string;
-          email: string | null;
           comision: string;
           observaciones: string | null;
           created_at: string;
@@ -44,8 +43,7 @@ export type Database = {
           id?: string;
           nombre: string;
           apellido: string;
-          email?: string | null;
-          comision: string;
+          comision?: string;
           observaciones?: string | null;
           created_at?: string;
         };
@@ -53,7 +51,6 @@ export type Database = {
           id?: string;
           nombre?: string;
           apellido?: string;
-          email?: string | null;
           comision?: string;
           observaciones?: string | null;
           created_at?: string;
@@ -86,6 +83,7 @@ export type Database = {
           feedback_done: boolean;
           issue_done: boolean;
           coins_done: boolean;
+          completed: boolean;
           assigned_at: string;
         };
         Insert: {
@@ -95,6 +93,7 @@ export type Database = {
           feedback_done?: boolean;
           issue_done?: boolean;
           coins_done?: boolean;
+          completed?: boolean;
           assigned_at?: string;
         };
         Update: {
@@ -104,6 +103,7 @@ export type Database = {
           feedback_done?: boolean;
           issue_done?: boolean;
           coins_done?: boolean;
+          completed?: boolean;
           assigned_at?: string;
         };
         Relationships: [
