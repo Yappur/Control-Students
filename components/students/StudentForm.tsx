@@ -28,7 +28,7 @@ export function StudentForm() {
       <div>
         <h2 className="text-base font-semibold">Agregar alumno</h2>
         <p className="mt-1 text-sm text-foreground/70">
-          Carga los datos basicos para sumarlo al seguimiento.
+          Carga los datos basicos. Se asigna automaticamente a todas las tareas existentes.
         </p>
       </div>
 

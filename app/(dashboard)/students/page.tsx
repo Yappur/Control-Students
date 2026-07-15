@@ -10,7 +10,7 @@ export default async function StudentsPage() {
       <div>
         <h1 className="text-2xl font-semibold">Alumnos</h1>
         <p className="mt-2 text-sm text-foreground/70">
-          Alta y consulta rapida de alumnos cargados en el sistema.
+          Alta, edicion y consulta de alumnos cargados en el sistema.
         </p>
       </div>
 

@@ -1,4 +1,5 @@
 import { EmptyState } from "@/components/ui/EmptyState";
+import { StudentTableRow } from "@/components/students/StudentTableRow";
 import type { Student } from "@/lib/students";
 
 type Props = {
@@ -22,20 +23,12 @@ export function StudentTable({ students }: Props) {
           <tr>
             <th className="px-4 py-3">Alumno</th>
             <th className="px-4 py-3">Comision</th>
+            <th className="px-4 py-3 text-right">Acciones</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-foreground/10">
           {students.map((student) => (
-            <tr className="transition hover:bg-foreground/5" key={student.id}>
-              <td className="px-4 py-3 font-medium">
-                {student.apellido}, {student.nombre}
-              </td>
-              <td className="px-4 py-3">
-                <span className="rounded-md bg-foreground/10 px-2 py-1 text-xs font-medium">
-                  {student.comision}
-                </span>
-              </td>
-            </tr>
+            <StudentTableRow key={student.id} student={student} />
           ))}
         </tbody>
       </table>

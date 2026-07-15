@@ -19,11 +19,6 @@ export type TaskAssignment = StudentTask & {
   student: Student;
 };
 
-export type AssignStudentsState = {
-  error: string | null;
-  success: boolean;
-};
-
 type AssignmentQueryRow = StudentTask & {
   students: Student | null;
 };
@@ -156,43 +151,6 @@ export async function getTaskAssignments(
     });
 }
 
-export async function assignStudentsToTask(
-  _prevState: AssignStudentsState,
-  formData: FormData,
-): Promise<AssignStudentsState> {
-  const taskId = String(formData.get("taskId") ?? "");
-  const studentIds = formData
-    .getAll("studentIds")
-    .map(String)
-    .filter((id) => id.length > 0);
-
-  if (!taskId) {
-    return { error: "Falta la tarea", success: false };
-  }
-
-  if (studentIds.length === 0) {
-    return { error: "Selecciona al menos un alumno", success: false };
-  }
-
-  const supabase = await requireUser();
-  const { error } = await supabase.from("student_tasks").upsert(
-    studentIds.map((studentId) => ({
-      task_id: taskId,
-      student_id: studentId,
-    })),
-    { onConflict: "student_id,task_id", ignoreDuplicates: true },
-  );
-
-  if (error) {
-    return { error: error.message, success: false };
-  }
-
-  revalidatePath(`/tasks/${taskId}`);
-  revalidatePath("/");
-
-  return { error: null, success: true };
-}
-
 async function updateStatus(
   studentTaskId: string,
   field: TaskStatusField,
@@ -249,4 +207,30 @@ export async function toggleTaskCompleted(
 
   revalidatePath("/tasks");
   revalidatePath("/");
+}
+
+export async function deleteTask(formData: FormData) {
+  const taskId = String(formData.get("id") ?? "");
+
+  console.log("Task a eliminar:", taskId);
+
+  const supabase = await requireUser();
+
+  const { data, error, count } = await supabase
+    .from("tasks")
+    .delete()
+    .eq("id", taskId)
+    .select();
+
+  console.log({
+    error,
+    data,
+    count,
+  });
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  revalidatePath("/tasks");
 }

@@ -1,19 +1,16 @@
 import { notFound } from "next/navigation";
-import { AssignStudentsForm } from "@/components/tasks/AssignStudentsForm";
 import { CompletedToggle } from "@/components/tasks/CompletedToggle";
 import { StatusCheckboxes } from "@/components/tasks/StatusCheckboxes";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { getStudents } from "@/lib/students";
 import { getTask, getTaskAssignments } from "@/lib/tasks";
 
 export default async function TaskDetailPage({
   params,
 }: PageProps<"/tasks/[id]">) {
   const { id } = await params;
-  const [task, assignments, students] = await Promise.all([
+  const [task, assignments] = await Promise.all([
     getTask(id),
     getTaskAssignments(id),
-    getStudents(),
   ]);
 
   if (!task) {
@@ -25,17 +22,9 @@ export default async function TaskDetailPage({
       <div>
         <h1 className="text-2xl font-semibold">{task.nombre}</h1>
         <p className="mt-2 text-sm text-foreground/70">
-          Alumnos asignados, estados de correccion y completado manual.
+          Seguimiento de correcciones y completado por alumno.
         </p>
       </div>
-
-      <AssignStudentsForm
-        assignedStudentIds={assignments.map(
-          (assignment: (typeof assignments)[number]) => assignment.student_id,
-        )}
-        students={students}
-        taskId={task.id}
-      />
 
       {assignments.length > 0 ? (
         <div className="overflow-hidden rounded-md border border-foreground/10">
@@ -84,7 +73,7 @@ export default async function TaskDetailPage({
         </div>
       ) : (
         <EmptyState
-          description="Asignale alumnos para empezar a registrar feedback, issue, coins y completado."
+          description="Carga alumnos en la seccion Alumnos para que queden asignados automaticamente a esta tarea."
           title="No hay alumnos asignados"
         />
       )}

@@ -1,6 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { EmptyState } from "@/components/ui/EmptyState";
-import type { Task } from "@/lib/tasks";
+import { deleteTask, type Task } from "@/lib/tasks";
 
 type Props = {
   tasks: Task[];
@@ -10,7 +12,7 @@ export function TaskTable({ tasks }: Props) {
   if (tasks.length === 0) {
     return (
       <EmptyState
-        description="Cuando existan tareas en Supabase, vas a poder abrirlas y asignar alumnos."
+        description="Cuando existan tareas, vas a poder abrirlas y ver el seguimiento de cada alumno."
         title="Todavia no hay tareas"
       />
     );
@@ -23,7 +25,7 @@ export function TaskTable({ tasks }: Props) {
           <tr>
             <th className="px-4 py-3">Tarea</th>
             <th className="px-4 py-3">Creada</th>
-            <th className="px-4 py-3 text-right">Accion</th>
+            <th className="px-4 py-3 text-right">Acciones</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-foreground/10">
@@ -34,9 +36,31 @@ export function TaskTable({ tasks }: Props) {
                 {new Date(task.created_at).toLocaleDateString("es-AR")}
               </td>
               <td className="px-4 py-3 text-right">
-                <Link className="text-sm font-semibold underline" href={`/tasks/${task.id}`}>
-                  Abrir
-                </Link>
+                <div className="flex items-center justify-end gap-2">
+                  <Link className="text-sm font-semibold underline" href={`/tasks/${task.id}`}>
+                    Abrir
+                  </Link>
+                  <form
+                    action={deleteTask}
+                    onSubmit={(event) => {
+                      const confirmed = window.confirm(
+                        `¿Eliminar la tarea "${task.nombre}"? Se borrarán también todas las asignaciones de alumnos.`,
+                      );
+
+                      if (!confirmed) {
+                        event.preventDefault();
+                      }
+                    }}
+                  >
+                    <input name="id" type="hidden" value={task.id} />
+                    <button
+                      className="text-sm font-semibold text-accent underline"
+                      type="submit"
+                    >
+                      Eliminar
+                    </button>
+                  </form>
+                </div>
               </td>
             </tr>
           ))}
