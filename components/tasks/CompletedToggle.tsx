@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { CheckCircle, Clock } from "lucide-react";
 import { toggleTaskCompleted } from "@/lib/tasks";
 
 type Props = {
@@ -30,7 +31,7 @@ export function CompletedToggle({
 
   return (
     <button
-      className={`h-9 rounded-md border px-3 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-70 ${
+      className={`inline-flex h-9 items-center gap-1.5 rounded-md border px-3 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-70 ${
         completed
           ? "border-success bg-success text-white"
           : "border-accent text-accent"
@@ -39,6 +40,11 @@ export function CompletedToggle({
       onClick={handleToggle}
       type="button"
     >
+      {completed ? (
+        <CheckCircle aria-hidden className="h-3.5 w-3.5" />
+      ) : (
+        <Clock aria-hidden className="h-3.5 w-3.5" />
+      )}
       {completed ? "Completada" : "Pendiente"}
     </button>
   );

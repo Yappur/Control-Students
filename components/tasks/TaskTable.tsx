@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { deleteTask, type Task } from "@/lib/tasks";
 
@@ -9,6 +9,8 @@ type Props = {
 };
 
 export function TaskTable({ tasks }: Props) {
+  const router = useRouter();
+
   if (tasks.length === 0) {
     return (
       <EmptyState
@@ -30,37 +32,37 @@ export function TaskTable({ tasks }: Props) {
         </thead>
         <tbody className="divide-y divide-foreground/10">
           {tasks.map((task) => (
-            <tr className="transition hover:bg-foreground/5" key={task.id}>
+            <tr
+              className="cursor-pointer transition hover:bg-foreground/5"
+              key={task.id}
+              onClick={() => router.push(`/tasks/${task.id}`)}
+            >
               <td className="px-4 py-3 font-medium">{task.nombre}</td>
               <td className="px-4 py-3 text-foreground/70">
                 {new Date(task.created_at).toLocaleDateString("es-AR")}
               </td>
               <td className="px-4 py-3 text-right">
-                <div className="flex items-center justify-end gap-2">
-                  <Link className="text-sm font-semibold underline" href={`/tasks/${task.id}`}>
-                    Abrir
-                  </Link>
-                  <form
-                    action={deleteTask}
-                    onSubmit={(event) => {
-                      const confirmed = window.confirm(
-                        `¿Eliminar la tarea "${task.nombre}"? Se borrarán también todas las asignaciones de alumnos.`,
-                      );
+                <form
+                  action={deleteTask}
+                  onClick={(e) => e.stopPropagation()}
+                  onSubmit={(event) => {
+                    const confirmed = window.confirm(
+                      `¿Eliminar la tarea "${task.nombre}"? Se borrarán también todas las asignaciones de alumnos.`,
+                    );
 
-                      if (!confirmed) {
-                        event.preventDefault();
-                      }
-                    }}
+                    if (!confirmed) {
+                      event.preventDefault();
+                    }
+                  }}
+                >
+                  <input name="id" type="hidden" value={task.id} />
+                  <button
+                    className="text-sm font-semibold text-accent underline"
+                    type="submit"
                   >
-                    <input name="id" type="hidden" value={task.id} />
-                    <button
-                      className="text-sm font-semibold text-accent underline"
-                      type="submit"
-                    >
-                      Eliminar
-                    </button>
-                  </form>
-                </div>
+                    Eliminar
+                  </button>
+                </form>
               </td>
             </tr>
           ))}

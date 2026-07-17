@@ -1,6 +1,6 @@
 import { getCounts, getStudentProgress } from "@/lib/dashboard";
 import { CorrectionPieChart } from "@/components/dashboard/CorrectionPieChart";
-import { StudentProgressTable } from "@/components/dashboard/StudentProgressTable";
+import { FilterableStudentProgressTable } from "@/components/dashboard/FilterableStudentProgressTable";
 
 export default async function DashboardPage() {
   const [counts, studentProgress] = await Promise.all([
@@ -18,13 +18,13 @@ export default async function DashboardPage() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <article className="rounded-md border border-foreground/10 bg-foreground/[0.03] p-4 flex justify-center items-center">
+        <article className="flex items-center justify-center rounded-md border border-foreground/10 bg-foreground/[0.03] p-4">
           <div className="flex flex-col items-center justify-center">
             <p className="text-sm font-medium text-foreground/70">Alumnos</p>
             <p className="mt-3 text-4xl font-bold">{counts.students}</p>
           </div>
         </article>
-        <article className="rounded-md border border-foreground/10 bg-foreground/[0.03] p-4 flex justify-center items-center">
+        <article className="flex items-center justify-center rounded-md border border-foreground/10 bg-foreground/[0.03] p-4">
           <div className="flex flex-col items-center justify-center">
             <p className="text-sm font-medium text-foreground/70">Tareas</p>
             <p className="mt-3 text-4xl font-bold">{counts.tasks}</p>
@@ -50,7 +50,7 @@ export default async function DashboardPage() {
 
       <div>
         <h2 className="mb-4 text-lg font-semibold">Progreso de alumnos</h2>
-        <StudentProgressTable students={studentProgress} />
+        <FilterableStudentProgressTable students={studentProgress} />
       </div>
     </section>
   );

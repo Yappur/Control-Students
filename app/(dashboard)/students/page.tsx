@@ -1,5 +1,5 @@
 import { StudentForm } from "@/components/students/StudentForm";
-import { StudentTable } from "@/components/students/StudentTable";
+import { FilterableStudentTable } from "@/components/students/FilterableStudentTable";
 import { getStudents } from "@/lib/students";
 
 export default async function StudentsPage() {
@@ -15,7 +15,7 @@ export default async function StudentsPage() {
       </div>
 
       <StudentForm />
-      <StudentTable students={students} />
+      <FilterableStudentTable students={students} />
     </section>
   );
 }

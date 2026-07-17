@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
-import { CompletedToggle } from "@/components/tasks/CompletedToggle";
-import { StatusCheckboxes } from "@/components/tasks/StatusCheckboxes";
+import { FilterableAssignmentsTable } from "@/components/tasks/FilterableAssignmentsTable";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { getTask, getTaskAssignments } from "@/lib/tasks";
 
@@ -27,50 +26,7 @@ export default async function TaskDetailPage({
       </div>
 
       {assignments.length > 0 ? (
-        <div className="overflow-hidden rounded-md border border-foreground/10">
-          <table className="w-full border-collapse text-left text-sm">
-            <thead className="bg-foreground/5 text-sm font-medium">
-              <tr>
-                <th className="px-4 py-3">Alumno</th>
-                <th className="px-4 py-3">Correcciones</th>
-                <th className="px-4 py-3 text-right">Completada</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-foreground/10">
-              {assignments.map((assignment) => (
-                <tr
-                  className="align-top transition hover:bg-foreground/5"
-                  key={assignment.id}
-                >
-                  <td className="px-4 py-3">
-                    <p className="font-medium">
-                      {assignment.student.apellido}, {assignment.student.nombre}
-                    </p>
-                    <p className="mt-1 text-xs text-foreground/70">
-                      {assignment.student.comision}
-                    </p>
-                  </td>
-                  <td className="px-4 py-3">
-                    <StatusCheckboxes
-                      initial={{
-                        feedback_done: assignment.feedback_done,
-                        issue_done: assignment.issue_done,
-                        coins_done: assignment.coins_done,
-                      }}
-                      studentTaskId={assignment.id}
-                    />
-                  </td>
-                  <td className="px-4 py-3 text-right">
-                    <CompletedToggle
-                      initialCompleted={assignment.completed}
-                      studentTaskId={assignment.id}
-                    />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <FilterableAssignmentsTable assignments={assignments} />
       ) : (
         <EmptyState
           description="Carga alumnos en la seccion Alumnos para que queden asignados automaticamente a esta tarea."

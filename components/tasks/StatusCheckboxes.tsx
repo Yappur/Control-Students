@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { MessageSquare, AlertCircle, Coins } from "lucide-react";
 import {
   toggleCoins,
   toggleFeedback,
@@ -20,9 +21,15 @@ type Props = {
 };
 
 const labels: Record<TaskStatusField, string> = {
-  feedback_done: "Feedback realizado",
-  issue_done: "Issue cargada",
-  coins_done: "Coins entregadas",
+  feedback_done: "Feedback",
+  issue_done: "Issue",
+  coins_done: "Coins",
+};
+
+const icons: Record<TaskStatusField, React.ComponentType<{ "aria-hidden"?: boolean; className?: string }>> = {
+  feedback_done: MessageSquare,
+  issue_done: AlertCircle,
+  coins_done: Coins,
 };
 
 const actions: Record<
@@ -53,26 +60,29 @@ export function StatusCheckboxes({ initial, studentTaskId }: Props) {
 
   return (
     <div className="flex flex-wrap gap-2">
-      {(Object.keys(labels) as TaskStatusField[]).map((field) => (
-        <label
-          className={`flex h-9 items-center gap-2 rounded-md border px-3 text-xs font-medium transition ${
-            status[field]
-              ? "border-success bg-success text-white"
-              : "border-foreground/30 text-foreground"
-          } ${isPending ? "opacity-70" : ""}`}
-          key={field}
-        >
-          <input
-            checked={status[field]}
-            className="sr-only"
-            disabled={isPending}
-            onChange={() => handleToggle(field)}
-            type="checkbox"
-          />
-          <span aria-hidden>{status[field] ? "✓" : ""}</span>
-          {labels[field]}
-        </label>
-      ))}
+      {(Object.keys(labels) as TaskStatusField[]).map((field) => {
+        const Icon = icons[field];
+        return (
+          <label
+            className={`inline-flex h-9 items-center gap-1.5 rounded-md border px-3 text-xs font-medium transition ${
+              status[field]
+                ? "border-success bg-success text-white"
+                : "border-foreground/30 text-foreground"
+            } ${isPending ? "opacity-70" : ""}`}
+            key={field}
+          >
+            <input
+              checked={status[field]}
+              className="sr-only"
+              disabled={isPending}
+              onChange={() => handleToggle(field)}
+              type="checkbox"
+            />
+            <Icon aria-hidden className="h-3.5 w-3.5" />
+            {labels[field]}
+          </label>
+        );
+      })}
     </div>
   );
 }

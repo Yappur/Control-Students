@@ -46,11 +46,11 @@ export default function LoginPage() {
         </div>
 
         <label className="block space-y-2 text-sm font-medium">
-          <span>Usuario</span>
+          <span>Email</span>
           <input
             className="h-11 w-full rounded-md border border-foreground/20 bg-background px-3 outline-none focus:border-foreground"
             onChange={(event) => setEmail(event.target.value)}
-            placeholder="profesor"
+            placeholder="profesor@example.com"
             required
             value={email}
           />
