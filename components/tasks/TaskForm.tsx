@@ -37,7 +37,7 @@ export function TaskForm() {
         <input
           className="h-10 w-full rounded-md border border-foreground/20 bg-background px-3 outline-none focus:border-foreground"
           name="nombre"
-          placeholder="Correccion de Parcial"
+          placeholder="Tarea #n"
           required
         />
       </label>

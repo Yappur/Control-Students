@@ -1,30 +1,12 @@
-import { getCounts } from "@/lib/dashboard";
-
-const cards = [
-  {
-    label: "Alumnos",
-    key: "students",
-    accent: "border-foreground/20",
-  },
-  {
-    label: "Tareas",
-    key: "tasks",
-    accent: "border-foreground/20",
-  },
-  {
-    label: "Tareas pendientes",
-    key: "pendingCorrections",
-    accent: "border-accent",
-  },
-  {
-    label: "Tareas corregidas",
-    key: "completedCorrections",
-    accent: "border-success",
-  },
-] as const;
+import { getCounts, getStudentProgress } from "@/lib/dashboard";
+import { CorrectionPieChart } from "@/components/dashboard/CorrectionPieChart";
+import { StudentProgressTable } from "@/components/dashboard/StudentProgressTable";
 
 export default async function DashboardPage() {
-  const counts = await getCounts();
+  const [counts, studentProgress] = await Promise.all([
+    getCounts(),
+    getStudentProgress(),
+  ]);
 
   return (
     <section className="space-y-6">
@@ -36,17 +18,39 @@ export default async function DashboardPage() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        {cards.map((card) => (
-          <article
-            className={`rounded-md border-l-4 ${card.accent} bg-foreground/[0.03] p-4`}
-            key={card.key}
-          >
-            <p className="text-sm font-medium text-foreground/70">
-              {card.label}
-            </p>
-            <p className="mt-3 text-2xl font-semibold">{counts[card.key]}</p>
-          </article>
-        ))}
+        <article className="rounded-md border border-foreground/10 bg-foreground/[0.03] p-4 flex justify-center items-center">
+          <div className="flex flex-col items-center justify-center">
+            <p className="text-sm font-medium text-foreground/70">Alumnos</p>
+            <p className="mt-3 text-4xl font-bold">{counts.students}</p>
+          </div>
+        </article>
+        <article className="rounded-md border border-foreground/10 bg-foreground/[0.03] p-4 flex justify-center items-center">
+          <div className="flex flex-col items-center justify-center">
+            <p className="text-sm font-medium text-foreground/70">Tareas</p>
+            <p className="mt-3 text-4xl font-bold">{counts.tasks}</p>
+          </div>
+        </article>
+        <CorrectionPieChart
+          colors={["#E8465E", "#10935B"]}
+          data={[
+            { name: "Pendientes", value: counts.pendingCorrections },
+            { name: "Corregidas", value: counts.completedCorrections },
+          ]}
+          title="Estado de correcciones"
+        />
+        <CorrectionPieChart
+          colors={["#10935B", "#E8465E"]}
+          data={[
+            { name: "Completadas", value: counts.completedCorrections },
+            { name: "Pendientes", value: counts.pendingCorrections },
+          ]}
+          title="Tareas completadas"
+        />
+      </div>
+
+      <div>
+        <h2 className="mb-4 text-lg font-semibold">Progreso de alumnos</h2>
+        <StudentProgressTable students={studentProgress} />
       </div>
     </section>
   );
