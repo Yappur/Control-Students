@@ -30,16 +30,16 @@ export default async function DashboardPage() {
             <p className="mt-3 text-4xl font-bold">{counts.tasks}</p>
           </div>
         </article>
-        <CorrectionPieChart
+        {/* <CorrectionPieChart
           colors={["#E8465E", "#10935B"]}
           data={[
             { name: "Pendientes", value: counts.pendingCorrections },
             { name: "Corregidas", value: counts.completedCorrections },
           ]}
           title="Estado de correcciones"
-        />
+        /> */}
         <CorrectionPieChart
-          colors={["#10935B", "#E8465E"]}
+          colors={["#10613e", "#e87746"]}
           data={[
             { name: "Completadas", value: counts.completedCorrections },
             { name: "Pendientes", value: counts.pendingCorrections },

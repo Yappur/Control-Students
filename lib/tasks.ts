@@ -159,10 +159,11 @@ async function updateStatus(
   const supabase = await requireUser();
   const updatePayload = {
     [field]: value,
+    ...(value ? { completed: true } : {}),
   } as Partial<
     Pick<
       Database["public"]["Tables"]["student_tasks"]["Update"],
-      TaskStatusField
+      TaskStatusField | "completed"
     >
   >;
 

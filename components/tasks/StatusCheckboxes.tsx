@@ -18,6 +18,7 @@ type Status = {
 type Props = {
   studentTaskId: string;
   initial: Status;
+  onStatusChange?: (field: TaskStatusField, value: boolean) => void;
 };
 
 const labels: Record<TaskStatusField, string> = {
@@ -41,19 +42,25 @@ const actions: Record<
   coins_done: toggleCoins,
 };
 
-export function StatusCheckboxes({ initial, studentTaskId }: Props) {
+export function StatusCheckboxes({
+  initial,
+  onStatusChange,
+  studentTaskId,
+}: Props) {
   const [status, setStatus] = useState(initial);
   const [isPending, startTransition] = useTransition();
 
   function handleToggle(field: TaskStatusField) {
     const nextValue = !status[field];
     setStatus((current) => ({ ...current, [field]: nextValue }));
+    onStatusChange?.(field, nextValue);
 
     startTransition(async () => {
       try {
         await actions[field](studentTaskId, nextValue);
       } catch {
         setStatus((current) => ({ ...current, [field]: !nextValue }));
+        onStatusChange?.(field, !nextValue);
       }
     });
   }

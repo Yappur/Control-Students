@@ -57,7 +57,7 @@ export function TaskTable({ tasks }: Props) {
                 >
                   <input name="id" type="hidden" value={task.id} />
                   <button
-                    className="text-sm font-semibold text-accent underline"
+              className="text-sm font-semibold cursor-pointer text-accent rounded-md px-3 py-1 transition hover:border-accent hover:bg-accent/5"
                     type="submit"
                   >
                     Eliminar

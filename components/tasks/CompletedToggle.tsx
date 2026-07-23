@@ -7,14 +7,28 @@ import { toggleTaskCompleted } from "@/lib/tasks";
 type Props = {
   studentTaskId: string;
   initialCompleted: boolean;
+  completed?: boolean;
+  onCompletedChange?: (value: boolean) => void;
 };
 
 export function CompletedToggle({
+  completed: controlledCompleted,
   initialCompleted,
+  onCompletedChange,
   studentTaskId,
 }: Props) {
-  const [completed, setCompleted] = useState(initialCompleted);
+  const [internalCompleted, setInternalCompleted] = useState(initialCompleted);
+  const isControlled = controlledCompleted !== undefined;
+  const completed = isControlled ? controlledCompleted : internalCompleted;
   const [isPending, startTransition] = useTransition();
+
+  function setCompleted(value: boolean) {
+    if (isControlled) {
+      onCompletedChange?.(value);
+    } else {
+      setInternalCompleted(value);
+    }
+  }
 
   function handleToggle() {
     const nextValue = !completed;

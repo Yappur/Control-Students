@@ -86,7 +86,7 @@ export function StudentTableRow({ student }: Props) {
       <td className="px-4 py-3 text-right">
         <div className="flex items-center justify-end gap-2">
           <button
-            className="text-sm font-semibold underline"
+            className="text-sm font-semibold bg-success cursor-pointer text-white rounded-md px-3 py-1 transition hover:bg-success-hover"
             onClick={() => setEditing(true)}
             type="button"
           >
@@ -106,7 +106,7 @@ export function StudentTableRow({ student }: Props) {
           >
             <input name="id" type="hidden" value={student.id} />
             <button
-              className="text-sm font-semibold text-accent underline"
+              className="text-sm font-semibold cursor-pointer text-accent rounded-md px-3 py-1 transition hover:border-accent hover:bg-accent/5"
               type="submit"
             >
               Eliminar

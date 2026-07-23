@@ -7,6 +7,44 @@ import { StatusCheckboxes } from "@/components/tasks/StatusCheckboxes";
 import { EmptyState } from "@/components/ui/EmptyState";
 import type { TaskAssignment } from "@/lib/tasks";
 
+function AssignmentRow({ assignment }: { assignment: TaskAssignment }) {
+  const [completed, setCompleted] = useState(assignment.completed);
+
+  return (
+    <tr className="align-top transition hover:bg-foreground/5">
+      <td className="px-4 py-3">
+        <p className="font-medium">
+          {assignment.student.apellido}, {assignment.student.nombre}
+        </p>
+        <p className="mt-1 text-xs text-foreground/70">
+          {assignment.student.comision}
+        </p>
+      </td>
+      <td className="px-4 py-3">
+        <StatusCheckboxes
+          initial={{
+            feedback_done: assignment.feedback_done,
+            issue_done: assignment.issue_done,
+            coins_done: assignment.coins_done,
+          }}
+          onStatusChange={(_field, value) => {
+            if (value) setCompleted(true);
+          }}
+          studentTaskId={assignment.id}
+        />
+      </td>
+      <td className="px-4 py-3 text-right">
+        <CompletedToggle
+          completed={completed}
+          initialCompleted={assignment.completed}
+          onCompletedChange={setCompleted}
+          studentTaskId={assignment.id}
+        />
+      </td>
+    </tr>
+  );
+}
+
 type Props = {
   assignments: TaskAssignment[];
 };
@@ -46,35 +84,7 @@ export function FilterableAssignmentsTable({ assignments }: Props) {
             </thead>
             <tbody className="divide-y divide-foreground/10">
               {filtered.map((assignment) => (
-                <tr
-                  className="align-top transition hover:bg-foreground/5"
-                  key={assignment.id}
-                >
-                  <td className="px-4 py-3">
-                    <p className="font-medium">
-                      {assignment.student.apellido}, {assignment.student.nombre}
-                    </p>
-                    <p className="mt-1 text-xs text-foreground/70">
-                      {assignment.student.comision}
-                    </p>
-                  </td>
-                  <td className="px-4 py-3">
-                    <StatusCheckboxes
-                      initial={{
-                        feedback_done: assignment.feedback_done,
-                        issue_done: assignment.issue_done,
-                        coins_done: assignment.coins_done,
-                      }}
-                      studentTaskId={assignment.id}
-                    />
-                  </td>
-                  <td className="px-4 py-3 text-right">
-                    <CompletedToggle
-                      initialCompleted={assignment.completed}
-                      studentTaskId={assignment.id}
-                    />
-                  </td>
-                </tr>
+                <AssignmentRow assignment={assignment} key={assignment.id} />
               ))}
             </tbody>
           </table>
