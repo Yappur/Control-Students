@@ -1,12 +1,15 @@
 import { getCounts, getStudentProgress } from "@/lib/dashboard";
 import { CorrectionPieChart } from "@/components/dashboard/CorrectionPieChart";
 import { FilterableStudentProgressTable } from "@/components/dashboard/FilterableStudentProgressTable";
+import Image from "next/image";
 
 export default async function DashboardPage() {
   const [counts, studentProgress] = await Promise.all([
     getCounts(),
     getStudentProgress(),
   ]);
+
+  const { totalCoins } = counts;
 
   return (
     <section className="space-y-6">
@@ -46,6 +49,19 @@ export default async function DashboardPage() {
           ]}
           title="Tareas completadas"
         />
+        <article className="flex items-center justify-center rounded-md border border-foreground/10 bg-foreground/[0.03] p-4">
+          <div className="flex flex-col items-center Sjustify-center">
+            <Image
+              className="my-4"
+              src="/rollingcoin.webp"
+              alt="Coin"
+              width={80}
+              height={80}
+            />
+            <p className="text-sm font-medium text-foreground/70">Coins Otorgadas</p>
+            <p className="mt-3 text-4xl font-bold">{totalCoins}</p>
+          </div>
+        </article>
       </div>
 
       <div>

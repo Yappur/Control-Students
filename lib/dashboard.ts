@@ -6,6 +6,7 @@ type DashboardCounts = {
   tasks: number;
   pendingCorrections: number;
   completedCorrections: number;
+  totalCoins: number;
 };
 
 export async function getCounts(): Promise<DashboardCounts> {
@@ -16,6 +17,7 @@ export async function getCounts(): Promise<DashboardCounts> {
     { count: tasks, error: tasksError },
     { count: pendingCorrections, error: pendingError },
     { count: completedCorrections, error: completedError },
+    { count: coinsGiven, error: coinsError },
   ] = await Promise.all([
     supabase.from("students").select("id", { count: "exact", head: true }),
     supabase.from("tasks").select("id", { count: "exact", head: true }),
@@ -27,9 +29,14 @@ export async function getCounts(): Promise<DashboardCounts> {
       .from("student_tasks")
       .select("id", { count: "exact", head: true })
       .eq("completed", true),
+    supabase
+      .from("student_tasks")
+      .select("id", { count: "exact", head: true })
+      .eq("coins_done", true),
   ]);
 
-  const error = studentsError ?? tasksError ?? pendingError ?? completedError;
+  const error =
+    studentsError ?? tasksError ?? pendingError ?? completedError ?? coinsError;
 
   if (error) {
     throw new Error(error.message);
@@ -40,6 +47,7 @@ export async function getCounts(): Promise<DashboardCounts> {
     tasks: tasks ?? 0,
     pendingCorrections: pendingCorrections ?? 0,
     completedCorrections: completedCorrections ?? 0,
+    totalCoins: (coinsGiven ?? 0) * 3,
   };
 }
 
@@ -88,7 +96,10 @@ export async function getStudentProgress(): Promise<StudentProgress[]> {
 
   return students.map((student) => {
     const counts = taskCounts.get(student.id) ?? { total: 0, completed: 0 };
-    const percentage = counts.total > 0 ? Math.round((counts.completed / counts.total) * 100) : 0;
+    const percentage =
+      counts.total > 0
+        ? Math.round((counts.completed / counts.total) * 100)
+        : 0;
 
     return {
       student,

@@ -64,7 +64,10 @@ export async function createTask(
     .single();
 
   if (taskError || !task) {
-    return { error: taskError?.message ?? "No se pudo crear la tarea", success: false };
+    return {
+      error: taskError?.message ?? "No se pudo crear la tarea",
+      success: false,
+    };
   }
 
   const { data: students, error: studentsError } = await supabase
@@ -159,11 +162,10 @@ async function updateStatus(
   const supabase = await requireUser();
   const updatePayload = {
     [field]: value,
-    ...(value ? { completed: true } : {}),
   } as Partial<
     Pick<
       Database["public"]["Tables"]["student_tasks"]["Update"],
-      TaskStatusField | "completed"
+      TaskStatusField
     >
   >;
 
